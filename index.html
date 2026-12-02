@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Pull My Finger - press kit. A comedy party game where some of the fingers are loaded.">
+<link rel="icon" href="art/icon.png">
+<style>html,body{margin:0}img{max-width:100%}</style>
+
+<title>Pull My Finger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap">
+<style>
+  :root{
+    color-scheme: dark;
+    --bg:#14100c;
+    --bg-2:#1d1712;
+    --bg-3:#261e17;
+    --line:#3a2c20;
+    --line-2:#4a3826;
+    --ink:#f4ebd9;
+    --ink-dim:#c3b39b;
+    --ink-faint:#93816a;
+    --amber:#f2a835;
+    --amber-deep:#c67c12;
+    --pop:#a9d84a;
+    --heart:#e35a4f;
+    --display:"Anton", "Arial Narrow", sans-serif;
+    --body:"Archivo", "Segoe UI", system-ui, sans-serif;
+    --mono:"Space Mono", ui-monospace, "Consolas", monospace;
+    --maxw:1000px;
+  }
+  *{box-sizing:border-box}
+  body{
+    background:
+      radial-gradient(1100px 520px at 50% -8%, rgba(242,168,53,.14), transparent 60%),
+      radial-gradient(700px 400px at 88% 8%, rgba(169,216,74,.05), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-inline:20px}
+  a{color:var(--amber);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3{text-wrap:balance;margin:0}
+  p{margin:0}
+
+  /* editor note */
+  .editbar{
+    background:linear-gradient(180deg,#2a2012,#241c11);
+    border-bottom:1px solid var(--line-2);
+  }
+  .editbar .wrap{display:flex;gap:16px;align-items:flex-start;padding-block:12px}
+  .editbar .tag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;color:#0f0c08;background:var(--amber);padding:3px 7px;border-radius:3px;white-space:nowrap;margin-top:2px}
+  .editbar p{color:var(--ink-dim);font-size:13.5px;line-height:1.5}
+  .editbar b{color:var(--ink)}
+  .editbar button{margin-left:auto;flex:none;background:transparent;border:1px solid var(--line-2);color:var(--ink-dim);font-family:var(--mono);font-size:11px;letter-spacing:.08em;padding:6px 10px;border-radius:4px;cursor:pointer}
+  .editbar button:hover{border-color:var(--amber);color:var(--ink)}
+
+  .eyebrow{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
+
+  /* hero */
+  header.hero{padding-block:64px 40px;border-bottom:1px solid var(--line)}
+  header.hero .eyebrow{color:var(--ink-faint)}
+  .title{
+    font-family:var(--display);
+    font-weight:400;
+    font-size:clamp(58px,13vw,140px);
+    line-height:.9;
+    letter-spacing:.005em;
+    text-transform:uppercase;
+    margin:18px 0 0;
+  }
+  .title .mid{color:var(--amber)}
+  .tagline{margin-top:22px;max-width:60ch;font-size:clamp(18px,2.4vw,22px);line-height:1.45;color:var(--ink-dim)}
+  .tagline b{color:var(--ink);font-weight:700}
+
+  .specstrip{
+    margin-top:34px;display:grid;grid-template-columns:repeat(4,1fr);
+    border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg-2);
+  }
+  .specstrip div{padding:14px 16px;border-right:1px solid var(--line)}
+  .specstrip div:last-child{border-right:0}
+  .specstrip .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
+  .specstrip .v{margin-top:5px;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}
+  .specstrip .v small{display:block;font-weight:500;font-size:12px;color:var(--ink-dim);letter-spacing:0}
+
+  section{padding-block:52px;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+  .sec-head h2{font-family:var(--body);font-weight:900;font-size:clamp(24px,4vw,34px);letter-spacing:-.01em;text-transform:uppercase}
+  .sec-head .num{font-family:var(--mono);font-size:12px;color:var(--ink-faint);letter-spacing:.1em}
+
+  /* pull quote */
+  .pull{
+    background:var(--bg-2);border:1px solid var(--line);border-radius:14px;
+    padding:clamp(26px,5vw,48px);display:grid;gap:26px;grid-template-columns:1.1fr 1fr;align-items:center;
+  }
+  .pull .big{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.92;font-size:clamp(42px,7vw,74px)}
+  .pull .big .load{color:var(--pop)}
+  .pull p{color:var(--ink-dim);font-size:16.5px;line-height:1.65}
+  .pull p b{color:var(--ink)}
+
+  /* feature grid */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:22px 22px 24px;transition:border-color .18s ease, transform .18s ease}
+  .card:hover{border-color:var(--line-2);transform:translateY(-2px)}
+  .card h3{font-weight:800;font-size:17px;letter-spacing:.005em;margin-bottom:7px}
+  .card h3 .dot{color:var(--amber)}
+  .card p{color:var(--ink-dim);font-size:14.5px;line-height:1.6}
+
+  /* items */
+  .items{display:grid;gap:10px}
+  .item{display:grid;grid-template-columns:180px 1fr;gap:18px;align-items:baseline;padding:16px 18px;background:var(--bg-2);border:1px solid var(--line);border-radius:10px}
+  .item .name{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:22px;letter-spacing:.02em;color:var(--amber)}
+  .item p{color:var(--ink-dim);font-size:14.5px}
+  .item p b{color:var(--ink)}
+  .demo-note{margin-top:16px;font-family:var(--mono);font-size:12.5px;color:var(--ink-faint);letter-spacing:.02em}
+  .demo-note b{color:var(--ink-dim)}
+
+  .rooms{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .room{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--bg-3);border:1px solid var(--line-2);border-radius:999px;padding:8px 16px}
+
+  /* fact sheet */
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:8px 26px}
+  .frow{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px dashed var(--line);font-family:var(--mono);font-size:13.5px}
+  .frow:last-child{border-bottom:0}
+  .frow .fk{color:var(--ink-faint);letter-spacing:.04em;text-transform:uppercase;font-size:11.5px}
+  .frow .fv{color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+
+  /* placeholders */
+  .repl{font-family:var(--mono);font-size:.88em;color:var(--amber);border:1px dashed var(--amber-deep);border-radius:4px;padding:1px 7px;white-space:nowrap}
+  .media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .drop{
+    aspect-ratio:16/9;border:1.5px dashed var(--line-2);border-radius:10px;background:
+      repeating-linear-gradient(45deg,transparent,transparent 12px,rgba(255,255,255,.012) 12px,rgba(255,255,255,.012) 24px), var(--bg-2);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:14px;
+  }
+  .drop .lab{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+  .drop .sub{font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+  .drop.wide{aspect-ratio:auto;min-height:150px}
+  .drop.logo{aspect-ratio:auto;min-height:120px}
+  .shot{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg-2);aspect-ratio:16/9;transition:border-color .18s ease}
+  .shot img{width:100%;height:100%;object-fit:cover;display:block}
+  .shot:hover{border-color:var(--amber)}
+  .trailer{display:flex;align-items:center;gap:18px;text-decoration:none;background:linear-gradient(180deg,var(--bg-2),var(--bg-3));border:1px solid var(--line-2);border-radius:12px;padding:20px 22px;margin-bottom:16px;transition:border-color .18s ease}
+  .trailer:hover{border-color:var(--amber);text-decoration:none}
+  .trailer .play{flex:none;width:52px;height:52px;border-radius:50%;background:var(--amber);color:#160f06;display:flex;align-items:center;justify-content:center;font-size:19px;padding-left:4px}
+  .trailer .tlab{display:block;font-weight:800;font-size:17px;color:var(--ink)}
+  .trailer .tsub{display:block;font-family:var(--mono);font-size:12px;color:var(--ink-faint);margin-top:2px;letter-spacing:.04em}
+  .links{display:flex;flex-wrap:wrap;gap:8px}
+  .links a{font-family:var(--mono);font-size:12.5px;color:var(--ink);background:var(--bg-3);border:1px solid var(--line-2);border-radius:6px;padding:5px 11px;text-decoration:none}
+  .links a:hover{border-color:var(--amber);text-decoration:none}
+
+  /* key art */
+  .keyart{display:block;margin-top:32px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;aspect-ratio:920/430}
+  .keyart img{width:100%;height:100%;object-fit:cover;display:block}
+  .assetrow{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:18px;align-items:stretch}
+  .assetrow figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000}
+  .assetrow img{width:100%;height:100%;object-fit:cover;display:block}
+  @media (max-width:560px){.assetrow{grid-template-columns:1fr}}
+
+  .btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:12px 20px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg-3);color:var(--ink);cursor:pointer}
+  .btn.primary{background:var(--amber);color:#160f06;border-color:var(--amber)}
+  .btn.ghost{background:transparent}
+  .btn[data-disabled]{opacity:.6;cursor:default}
+  .btnrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+
+  /* press */
+  .callout{background:linear-gradient(180deg,var(--bg-2),var(--bg-3));border:1px solid var(--line-2);border-left:3px solid var(--pop);border-radius:12px;padding:24px 26px}
+  .callout h3{font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--pop);margin-bottom:10px}
+  .callout p{color:var(--ink-dim);font-size:14.5px;line-height:1.65;max-width:70ch}
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+  .cbox{background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .cbox .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
+  .cbox .row{display:flex;gap:10px;align-items:center;margin-top:9px;flex-wrap:wrap}
+  .cbox .val{font-family:var(--mono);font-size:14px;color:var(--ink);user-select:all;word-break:break-all}
+  .copy{font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:4px 9px;border-radius:5px;border:1px solid var(--line-2);background:transparent;color:var(--ink-dim);cursor:pointer}
+  .copy:hover{border-color:var(--amber);color:var(--ink)}
+
+  footer{padding-block:34px 46px}
+  footer p{font-family:var(--mono);font-size:12px;color:var(--ink-faint);letter-spacing:.04em}
+
+  @media (max-width:720px){
+    .specstrip{grid-template-columns:1fr 1fr}
+    .specstrip div:nth-child(2){border-right:0}
+    .specstrip div:nth-child(1),.specstrip div:nth-child(2){border-bottom:1px solid var(--line)}
+    .pull{grid-template-columns:1fr;gap:20px}
+    .grid{grid-template-columns:1fr}
+    .items .item{grid-template-columns:1fr;gap:6px}
+    .facts{grid-template-columns:1fr;gap:0}
+    .media-grid{grid-template-columns:1fr 1fr}
+    .contact{grid-template-columns:1fr}
+  }
+  @media (max-width:440px){
+    .media-grid{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Nothing But Nonsense Studios · Press Kit</div>
+    <h1 class="title">Pull&nbsp;My<br><span class="mid">Finger</span></h1>
+    <p class="tagline">A comedy party game where ten fingers hit the table, <b>some of them are loaded</b>, and the last player still sitting upright wins.</p>
+
+    <div class="specstrip">
+      <div><div class="k">Release</div><div class="v">Nov 11, 2026</div></div>
+      <div><div class="k">Price</div><div class="v">$8.50 <small>−15% for launch week</small></div></div>
+      <div><div class="k">Players</div><div class="v">1–5 <small>bots fill empty seats</small></div></div>
+      <div><div class="k">Platform</div><div class="v">Windows <small>on Steam</small></div></div>
+    </div>
+
+    <div class="btnrow">
+      <a class="btn primary" href="https://store.steampowered.com/app/5192820/Pull_My_Finger/" target="_blank" rel="noopener">▶ View on Steam</a>
+      <a class="btn ghost" href="https://youtu.be/jFFZG-0Ka6Q" target="_blank" rel="noopener">Watch the trailer</a>
+    </div>
+
+    <a class="keyart" href="https://store.steampowered.com/app/5192820/Pull_My_Finger/" target="_blank" rel="noopener">
+      <img src="art/hero.png" alt="Pull My Finger, a lone hand on the table, a hooded figure watching from the dark">
+    </a>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="pull">
+      <div class="big">Ten fingers.<br>Some are <span class="load">loaded.</span></div>
+      <p>Up to five people sit around one table. On your turn you pull a finger and hope it isn't the loaded one. A loaded finger <b>farts</b>, and a fart costs you a heart. Run out of hearts and your character pitches forward and slumps face-down on the table. Everyone still sitting plays on, the <b>last one upright takes the game.</b></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="num">01</span><h2>What it is</h2></div>
+    <div class="grid">
+      <div class="card">
+        <h3><span class="dot">›</span> A full table, always</h3>
+        <p>Play online over Steam, host a game or join with a room code. Every empty seat fills with a bot that deliberates, hesitates and second-guesses like a real nervous player, so a full four-bot table is one click away when you're on your own.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot">›</span> Roulette, with hands</h3>
+        <p>Each round re-arms the table: ten fingers, some loaded, all reset. Pull a safe one and pass the dread along; pull a loaded one and it's a fart and a heart. Hearts cap at six, so pressing your luck is the whole game.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot">›</span> Items are betrayals</h3>
+        <p>Four items turn a friendly table cruel, heal up, no-sell a fart, or quietly rig a finger so the next person eats double. Half the table never sees it coming.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot">›</span> No respawns, just posture</h3>
+        <p>Losing your last heart doesn't pop you out to a menu, your body pitches forward and your head hits the table. The losers pile up around it and one player stays sitting. The geometry is the scoreboard.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot">›</span> Three rooms to ruin a friendship</h3>
+        <p>The same standoff in three very different rooms, each with its own light and mood.</p>
+        <div class="rooms"><span class="room">Cabin</span><span class="room">Forest</span><span class="room">Warehouse</span></div>
+      </div>
+      <div class="card">
+        <h3><span class="dot">›</span> Dress the part</h3>
+        <p>Build your own idiot at the table, mix hats, tops, legs, glasses, skin tone and hand color, previewed live in the lobby before anyone gets hurt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="num">02</span><h2>The items</h2></div>
+    <div class="items">
+      <div class="item"><div class="name">Milk</div><p>Chug it and <b>gain a heart</b> back, up to the cap of six. The comeback item, and the smug one.</p></div>
+      <div class="item"><div class="name">Gas Mask</div><p>Pull a loaded finger and walk away clean, the cloud hits you in the face and <b>does nothing</b>.</p></div>
+      <div class="item"><div class="name">Hot Sauce</div><p>A hidden trap. Nobody's told which finger you've sauced; whoever pulls it drains <b>two hearts instead of one</b>.</p></div>
+      <div class="item"><div class="name">Nail Clippers</div><p>Not feeling lucky this turn? <b>Skip it</b> and let the person beside you sweat instead.</p></div>
+    </div>
+    <p class="demo-note">In the <b>free demo</b>: Milk and Nail Clippers. The full game adds Gas Mask and Hot Sauce.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="num">03</span><h2>About the studio</h2></div>
+    <p style="max-width:68ch;color:var(--ink-dim);font-size:16px;line-height:1.7">
+      <b style="color:var(--ink)">Pull My Finger</b> is the debut release from <b style="color:var(--ink)">Nothing But Nonsense Studios LLC</b>, a one-person studio. It takes the oldest, dumbest joke at any table and builds a whole game around it: ten fingers, a few of them loaded, four items to make it worse, and no dignity left for whoever pulls wrong. It's built for the way friends actually play together, quick rounds, a full table even short-handed, and a punchline every turn.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="num">04</span><h2>Fact sheet</h2></div>
+    <div class="facts">
+      <div class="frow"><span class="fk">Title</span><span class="fv">Pull My Finger</span></div>
+      <div class="frow"><span class="fk">Developer</span><span class="fv">Nothing But Nonsense Studios LLC</span></div>
+      <div class="frow"><span class="fk">Release date</span><span class="fv">November 11, 2026</span></div>
+      <div class="frow"><span class="fk">Platform</span><span class="fv">Windows · Steam</span></div>
+      <div class="frow"><span class="fk">Price</span><span class="fv">$8.50 USD <span style="color:var(--ink-faint)">(−15% / 14 days = $7.23)</span></span></div>
+      <div class="frow"><span class="fk">Players</span><span class="fv">1–5 (bots fill seats)</span></div>
+      <div class="frow"><span class="fk">Modes</span><span class="fv">Online MP · solo vs bots</span></div>
+      <div class="frow"><span class="fk">Free demo</span><span class="fv"><a href="https://store.steampowered.com/app/5192820/Pull_My_Finger/" target="_blank" rel="noopener">On Steam</a></span></div>
+      <div class="frow"><span class="fk">In the vein of</span><span class="fv">Buckshot Roulette</span></div>
+      <div class="frow"><span class="fk">Steam page</span><span class="fv"><a href="https://store.steampowered.com/app/5192820/Pull_My_Finger/" target="_blank" rel="noopener">store.steampowered.com</a></span></div>
+      <div class="frow"><span class="fk">Discord</span><span class="fv"><a href="https://discord.gg/9WzdbFDWHK" target="_blank" rel="noopener">discord.gg/9WzdbFDWHK</a></span></div>
+      <div class="frow"><span class="fk">Press contact</span><span class="fv"><a href="mailto:nbnscontact@gmail.com">nbnscontact@gmail.com</a></span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="num">05</span><h2>Trailer &amp; screenshots</h2></div>
+    <a class="trailer" href="https://youtu.be/jFFZG-0Ka6Q" target="_blank" rel="noopener">
+      <span class="play">▶</span>
+      <span><span class="tlab">Watch the trailer</span><span class="tsub">opens on YouTube</span></span>
+    </a>
+    <div class="media-grid">
+      <a class="shot" href="shots/4.webp" target="_blank" rel="noopener"><img src="shots/4.webp" alt="Cabin standoff, hands on the table" loading="lazy"></a>
+      <a class="shot" href="shots/5.webp" target="_blank" rel="noopener"><img src="shots/5.webp" alt="The reveal, some fingers are loaded" loading="lazy"></a>
+      <a class="shot" href="shots/6.webp" target="_blank" rel="noopener"><img src="shots/6.webp" alt="A round at the snowy forest table" loading="lazy"></a>
+      <a class="shot" href="shots/2.webp" target="_blank" rel="noopener"><img src="shots/2.webp" alt="Main menu" loading="lazy"></a>
+      <a class="shot" href="shots/3.webp" target="_blank" rel="noopener"><img src="shots/3.webp" alt="Lobby, build your character" loading="lazy"></a>
+      <a class="shot" href="shots/1.webp" target="_blank" rel="noopener"><img src="shots/1.webp" alt="Settings" loading="lazy"></a>
+    </div>
+    <div style="margin-top:20px" class="sec-head"><span class="num" style="color:var(--pop)">GIFs</span><h2 style="font-size:18px">The three that get you coverage</h2></div>
+    <div class="media-grid">
+      <a class="shot" href="gifs/reach.gif" target="_blank" rel="noopener"><img src="gifs/reach.gif" alt="The reach, an arm slides across the table toward the fingers" loading="lazy"></a>
+      <a class="shot" href="gifs/fart.gif" target="_blank" rel="noopener"><img src="gifs/fart.gif" alt="The fart, the screen floods with green gas" loading="lazy"></a>
+      <a class="shot" href="gifs/reveal.gif" target="_blank" rel="noopener"><img src="gifs/reveal.gif" alt="The reveal, fingers laid out, the yellow ones are loaded" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="num">06</span><h2>Logo &amp; assets</h2></div>
+    <div class="assetrow">
+      <figure><img src="art/cover.png" alt="Pull My Finger key art, title over the lone hand and hooded figure"></figure>
+      <figure><img src="art/icon.png" alt="PMF. square icon"></figure>
+    </div>
+    <p style="color:var(--ink-dim);font-size:14.5px;max-width:64ch">Full-resolution key art, store capsules and screenshots are all on the Steam page. Prefer everything zipped up? Email and I'll send the pack.</p>
+    <div class="btnrow">
+      <a class="btn primary" href="https://store.steampowered.com/app/5192820/Pull_My_Finger/" target="_blank" rel="noopener">▶ Assets on Steam</a>
+      <a class="btn ghost" href="mailto:nbnscontact@gmail.com?subject=Pull%20My%20Finger%20press%20assets">Request the zip</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="num">07</span><h2>For press &amp; creators</h2></div>
+    <div class="callout">
+      <h3>Monetization permission</h3>
+      <p>Nothing But Nonsense Studios LLC grants everyone the right to record, stream and publish video of Pull My Finger on any platform (YouTube, Twitch, TikTok and the rest), <b style="color:var(--ink)">including monetized videos</b>. You keep the ad revenue. No permission email needed, this line is it.</p>
+    </div>
+    <div class="contact">
+      <div class="cbox">
+        <div class="k">Press contact</div>
+        <div class="row">
+          <span class="val" id="pressEmail">nbnscontact@gmail.com</span>
+          <button class="copy" type="button" data-copy="pressEmail">Copy</button>
+        </div>
+      </div>
+      <div class="cbox">
+        <div class="k">Steam keys</div>
+        <div class="row"><span class="val" style="color:var(--ink-dim)">Available on request, email above.</span></div>
+      </div>
+      <div class="cbox">
+        <div class="k">Community · Discord</div>
+        <div class="row">
+          <a class="val" id="discordVal" href="https://discord.gg/9WzdbFDWHK" target="_blank" rel="noopener">discord.gg/9WzdbFDWHK</a>
+          <button class="copy" type="button" data-copy="discordVal">Copy</button>
+        </div>
+      </div>
+      <div class="cbox">
+        <div class="k">Social</div>
+        <div class="links" style="margin-top:10px">
+          <a href="https://www.tiktok.com/@pullmyfingergame" target="_blank" rel="noopener">TikTok</a>
+          <a href="https://www.instagram.com/pullmyfingergame/reels/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.youtube.com/channel/UCpdN8qNSBSXyc4ff2cTUqFw" target="_blank" rel="noopener">YouTube</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Nothing But Nonsense Studios LLC · Pull My Finger · press kit</p>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var bar = document.getElementById('editbar');
+    var d = document.getElementById('dismiss');
+    if(d) d.addEventListener('click', function(){ if(bar) bar.hidden = true; });
+
+    document.querySelectorAll('.copy').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var el = document.getElementById(btn.getAttribute('data-copy'));
+        if(!el) return;
+        var text = el.textContent.trim();
+        var done = function(){ var o=btn.textContent; btn.textContent='Copied'; setTimeout(function(){btn.textContent=o;},1400); };
+        try{
+          navigator.clipboard.writeText(text).then(done).catch(function(){ select(el); });
+        }catch(e){ select(el); }
+      });
+    });
+    function select(el){
+      try{ var r=document.createRange(); r.selectNodeContents(el); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }catch(e){}
+    }
+  })();
+</script>
+
+</body>
+</html>
